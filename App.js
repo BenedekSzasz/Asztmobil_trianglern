@@ -1,10 +1,21 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import CoolButton from './components/CoolButton';
+
+
 
 export default function App() {
+  function startCalculation() {
+    console.log('Működik......')
+  }
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+      <Text>Háromszög</Text>
+
+      <CoolButton 
+        title="Mehet"
+        onPress = {startCalculation}
+      />
       <StatusBar style="auto" />
     </View>
   );
@@ -13,7 +24,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#fd9191',
     alignItems: 'center',
     justifyContent: 'center',
   },
