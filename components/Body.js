@@ -8,28 +8,39 @@ const Body = () => {
     const [area, setArea] = React.useState('')
 
     function startCalculation() {
-        console.log('Működik....')
+        console.log('Számítás indul....')
+        const result = Number(base) * Number(height) / 2;
+        console.log(result)
+        setArea(String(result))
     }
 
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>
-                Háromszög
+            <Text style={styles.textNice}>
+                Háromszög Területe
             </Text>
             <Text style={styles.text}>Alap</Text>
             <TextInput
                 style={styles.input}
+                keyboardType='number'
                 onChangeText={ text => setBase(text)}
             />
             <Text style={styles.text}>Magasság</Text>
             <TextInput
                 style={styles.input}
+                keyboardType='number'
                 onChangeText={ text => setHeight(text)}
             />
 
             <CoolButton 
             title="Számít"
             onPress={startCalculation} />
+            <Text style={styles.text}>Terület</Text>
+            <TextInput
+                style={styles.input}
+                readOnly
+                value={area}
+            />
                
         </View>
     )
@@ -52,5 +63,11 @@ const styles = StyleSheet.create({
         backgroundColor: 'yellow',
         margin: 5,
         fontSize: 25
+    },
+    textNice: {
+        fontSize: 22,
+        alignContent: 'center',
+        justifyContent: 'center',
+        marginBottom: 10
     }
 })
